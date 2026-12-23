@@ -4067,6 +4067,9 @@ static void rtw89_init_he_eht_cap(struct rtw89_dev *rtwdev,
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 7, 0)
 	_ieee80211_set_sband_iftype_data(sband, iftype_data, idx);
+#else
+	sband->iftype_data = iftype_data;
+	sband->n_iftype_data = idx;
 #endif
 }
 
